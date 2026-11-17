@@ -1,7 +1,7 @@
 <div id="middleContainer">
 	<form id="frmEmail" action="/process" method="POST">
 		{{#each santas}}
-		<div id="santa{{id}}" class="santa">
+		<div id="santa{{id}}">
 			<label for="txtName{{id}}">
 				<span class="labelText">{{sno}}) NAME</span>
 				<input id="txtName{{id}}" name="txtName{{id}}" type="text" placeholder="John"  />
@@ -15,11 +15,11 @@
 			</label>
 
 			<p>Santa for: <span id="labelAssigned{{id}}"></span></p>
-			<input type="hidden" id="hidAssigned{{id}}" name="hidAssigned{{id}}" value="{{value}}" />
+			<input type="text" id="hidAssigned{{id}}" name="hidAssigned{{id}}" value="{{value}}" />
 		</div>
 		{{/each}}
 
-		<input type="hidden" id="hidSantas" name="hidSantas" value="{{santas.length}}" />
+		<input type="text" id="hidSantas" name="hidSantas" value="{{santas.length}}" />
 	</form>
 
 	<button onclick="gotoStart()">Back</button>
