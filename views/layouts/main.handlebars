@@ -99,7 +99,7 @@
 					txtEmail.className = "";
 
 					var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-					if (txtEmail.value.trim().length === 0 || !emailRegex.test(txtEmail.value)) {
+					if (!emailRegex.test(txtEmail.value)) {
 						txtEmail.className = "error";
 					} 
 
@@ -119,7 +119,7 @@
 			}
 
 			function populate(id) {
-				document.getElementById("labelAssigned" + document.getElementById("hidAssigned" + id).value).innerHTML = document.getElementById("txtEmail" + id).value;
+				//document.getElementById("labelAssigned" + document.getElementById("hidAssigned" + id).value).innerHTML = document.getElementById("txtEmail" + id).value;
 			}
 
 			function reassign() {
