@@ -83,7 +83,21 @@
 			}
 
 			function gotoEmail() {
-				//validate
+				validate();
+
+				if (document.getElementsByClassName("error").length === 0) {
+					document.getElementById("frmEmail").submit();
+				}
+			}
+
+			function populate(id) {
+				let hidAssigned = document.querySelector(`.hidAssigned[value='${id}']`).id;
+				let hidAssignedId = hidAssigned.replace("hidAssigned", "");
+
+				document.getElementById("labelAssigned" + hidAssignedId).innerHTML = document.getElementById("txtEmail" + id).value;
+			}
+
+			function validate() {
 				let hidSantas = document.getElementById("hidSantas").value;
 				let emails = [];
 
@@ -113,31 +127,40 @@
 					}
 				}
 
-				if (document.getElementsByClassName("error").length === 0) {
-					document.getElementById("frmEmail").submit();
-				}
-			}
-
-			function populate(id) {
-				let hidAssigned = document.querySelector(`.hidAssigned[value='${id}']`).id;
-				let hidAssignedId = hidAssigned.replace("hidAssigned", "");
-
-				document.getElementById("labelAssigned" + hidAssignedId).innerHTML = document.getElementById("txtEmail" + id).value;
+				return;
 			}
 
 			function reassign() {
-				let hidSantas = document.getElementById("hidSantas").value;
-				let assignment = [...Array(parseInt(hidSantas)).keys()];
-				for (let i = 0; i < hidSantas; i++) {
-					var index = Math.floor(Math.random() * assignment.length);
- // xavier.lee@gmail.com Xavier Lee
-// mimiherra998006@gmail.com Mia Hernandez
-// ozcorp_raj@yahoo.com.sg Oscar Raj
-					var assigned = assignment[index];
-					assignment.splice(index, 1);
+				validate();
+	 // xavier.lee@gmail.com Xavier Lee
+	// mimiherra998006@gmail.com Mia Hernandez
+	// ozcorp_raj@yahoo.com.sg Oscar Raj
+				if (document.getElementsByClassName("error").length === 0) {
+					let hidSantas = document.getElementById("hidSantas").value;
+					let assignmentIndex = [...Array(parseInt(hidSantas)).keys()];
+					let assignedSantas = [];
+					
+					for (let i = 0; i < hidSantas; i++) {
+						var index = Math.floor(Math.random() * assignmentIndex.length);
+						var assignedIndex = (i == hidSantas - 1 ? 0 : i + 1);
+							
+						var assigned = {
+							email: document.getElementById("txtEmail" + index).value,
+							name: document.getElementById("txtName" + index).value,
+							assignedIndex: assignedIndex,
+							assginedEmail: document.getElementById("txtEmail" + assignedIndex).value,
+							originalIndex: index
+						}
 
-					document.getElementById("hidAssigned" + i).value = assigned;
-					populate(assigned);
+						assignedSantas.push(assigned);
+						assignmentIndex.splice(index, 1);
+					}
+
+					for (let i = 0; i < hidSantas; i++) {
+						var match = assignedSantas.filter((santa) => { return santa.originalIndex == i });
+						document.getElementById("hidAssigned" + i).value = match[0].assignedIndex;
+						document.getElementById("labelAssigned" + i).innerHTML = match[0].assginedEmail;
+					}
 				}
 			}
 		</script>
