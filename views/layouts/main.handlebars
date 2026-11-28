@@ -142,14 +142,11 @@
 					
 					for (let i = 0; i < hidSantas; i++) {
 						var index = Math.floor(Math.random() * assignmentIndex.length);
-						var assignedIndex = (i == hidSantas - 1 ? 0 : i + 1);
+						var originalIndex = assignmentIndex[index];
 							
 						var assigned = {
-							email: document.getElementById("txtEmail" + index).value,
-							name: document.getElementById("txtName" + index).value,
-							assignedIndex: assignedIndex,
-							assginedEmail: document.getElementById("txtEmail" + assignedIndex).value,
-							originalIndex: index
+							email: document.getElementById("txtEmail" + originalIndex).value,
+							originalIndex: originalIndex
 						}
 
 						assignedSantas.push(assigned);
@@ -157,9 +154,10 @@
 					}
 
 					for (let i = 0; i < hidSantas; i++) {
-						var match = assignedSantas.filter((santa) => { return santa.originalIndex == i });
-						document.getElementById("hidAssigned" + i).value = match[0].assignedIndex;
-						document.getElementById("labelAssigned" + i).innerHTML = match[0].assginedEmail;
+						var santa = assignedSantas[i];
+						var santaFor = assignedSantas[(i == hidSantas - 1 ? 0 : i + 1)];
+						document.getElementById("hidAssigned" + santa.originalIndex).value = santaFor.originalIndex;
+						document.getElementById("labelAssigned" + santa.originalIndex).innerHTML = originalIndex.email;
 					}
 				}
 			}
