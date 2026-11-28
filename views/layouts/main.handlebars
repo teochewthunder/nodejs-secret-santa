@@ -157,7 +157,7 @@
 						var santa = assignedSantas[i];
 						var santaFor = assignedSantas[(i == hidSantas - 1 ? 0 : i + 1)];
 						document.getElementById("hidAssigned" + santa.originalIndex).value = santaFor.originalIndex;
-						document.getElementById("labelAssigned" + santa.originalIndex).innerHTML = originalIndex.email;
+						document.getElementById("labelAssigned" + santa.originalIndex).innerHTML = santaFor.email;
 					}
 				}
 			}
