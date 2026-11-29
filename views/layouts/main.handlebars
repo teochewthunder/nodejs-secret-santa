@@ -136,6 +136,12 @@
 	// mimiherra998006@gmail.com Mia Hernandez
 	// ozcorp_raj@yahoo.com.sg Oscar Raj
 				if (document.getElementsByClassName("error").length === 0) {
+					const isConfirmed = confirm(
+						"Please ensure names and emails are correct. After reassignment, names and emails are no longer editable."
+					);
+			
+					if (!isConfirmed) return;
+					
 					let hidSantas = document.getElementById("hidSantas").value;
 					let assignmentIndex = [...Array(parseInt(hidSantas)).keys()];
 					let assignedSantas = [];
