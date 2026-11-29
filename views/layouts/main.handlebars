@@ -88,6 +88,8 @@
 				if (document.getElementsByClassName("error").length === 0) {
 					document.getElementById("frmEmail").submit();
 				}
+
+				return;
 			}
 
 			function populate(id) {
@@ -95,9 +97,17 @@
 				let hidAssignedId = hidAssigned.replace("hidAssigned", "");
 
 				document.getElementById("labelAssigned" + hidAssignedId).innerHTML = document.getElementById("txtEmail" + id).value;
+
+				return;
+			}
+
+			function isLocked() {
+				return document.getElementById("txtName0").readOnly;
 			}
 
 			function validate() {
+				if (isLocked) return;
+				
 				let hidSantas = document.getElementById("hidSantas").value;
 				let emails = [];
 
@@ -136,12 +146,14 @@
 	// mimiherra998006@gmail.com Mia Hernandez
 	// ozcorp_raj@yahoo.com.sg Oscar Raj
 				if (document.getElementsByClassName("error").length === 0) {
-					const isConfirmed = confirm(
-						"Please ensure names and emails are correct. After reassignment, names and emails are no longer editable."
-					);
-			
-					if (!isConfirmed) return;
-					
+					if (!isLocked) {
+						const isConfirmed = confirm(
+							"Please ensure names and emails are correct. After reassignment, names and emails are no longer editable."
+						);
+				
+						if (!isConfirmed) return;						
+					}
+
 					let hidSantas = document.getElementById("hidSantas").value;
 					let assignmentIndex = [...Array(parseInt(hidSantas)).keys()];
 					let assignedSantas = [];
@@ -170,6 +182,8 @@
 
 					}
 				}
+
+				return;
 			}
 		</script>
 	</head>
