@@ -106,7 +106,7 @@
 			}
 
 			function validate() {
-				if (isLocked) return;
+				if (isLocked()) return;
 				
 				let hidSantas = document.getElementById("hidSantas").value;
 				let emails = [];
@@ -146,7 +146,7 @@
 	// mimiherra998006@gmail.com Mia Hernandez
 	// ozcorp_raj@yahoo.com.sg Oscar Raj
 				if (document.getElementsByClassName("error").length === 0) {
-					if (!isLocked) {
+					if (!isLocked()) {
 						const isConfirmed = confirm(
 							"Please ensure names and emails are correct. After reassignment, names and emails are no longer editable."
 						);
