@@ -15,11 +15,11 @@
 			</label>
 
 			<p>Santa for: <span id="labelAssigned{{id}}"></span></p>
-			<input type="text" id="hidAssigned{{id}}" class="hidAssigned" name="hidAssigned{{id}}" value="{{value}}" />
+			<input type="hidden" id="hidAssigned{{id}}" class="hidAssigned" name="hidAssigned{{id}}" value="{{value}}" />
 		</div>
 		{{/each}}
 
-		<input type="text" id="hidSantas" name="hidSantas" value="{{santas.length}}" />
+		<input type="hidden" id="hidSantas" name="hidSantas" value="{{santas.length}}" />
 	</form>
 
 	<button onclick="gotoStart()">Back</button>
