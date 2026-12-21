@@ -1,4 +1,4 @@
-# nodejs-secret-santa (TBA)
+# Secret Santa
 
 - npm install --save express
 - npm install --save express-handlebars
